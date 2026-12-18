@@ -1,11 +1,13 @@
 === EU Withdrawal Button ===
 Contributors: yourname
 Tags: woocommerce, withdrawal, consumer rights, EU directive, right of withdrawal
-Requires at least: 6.0
-Tested up to: 6.7
+Requires at least: 6.5
+Tested up to: 7.0.0
 Requires PHP: 7.4
+Requires Plugins: woocommerce
 WC requires at least: 7.0
-Stable tag: 1.1.0
+WC tested up to: 11.4.1
+Stable tag: 1.2.0
 License: GPL-2.0+
 
 Implements the mandatory EU withdrawal button as required by Directive (EU) 2023/2673, effective 19 June 2026.
@@ -102,6 +104,9 @@ The two-step flow (intent + confirmation) mirrors the German "2-click Widerrufsb
 * Return instructions box displayed in the withdrawal form and in all customer emails (HTML styled box + plain-text section), only when the order contains shippable products
 * Add separate "Return window (days)" setting (`euwb_return_window`) used in the default return instructions text
 * Detection based on WooCommerce native `WC_Product::needs_shipping()` — virtual, digital and service products are automatically excluded
+* Fix: "View order" link in admin notification emails now uses `WC_Order::get_edit_order_url()`, so it opens the order when HPOS is enabled
+* Order meta box screen resolved via `wc_get_page_screen_id()` (classic + HPOS)
+* Tested with WooCommerce 11.4.1
 
 = 1.1.0 =
 * Add dual flow mode: standard (admin-confirmed) and direct (auto-confirmed)

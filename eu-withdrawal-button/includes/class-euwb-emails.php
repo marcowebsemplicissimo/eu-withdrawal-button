@@ -204,7 +204,7 @@ class EUWB_Emails {
         $subject = sprintf( __( '[%s] Nuovo recesso – Ordine #%s', 'eu-withdrawal-button' ), get_bloginfo( 'name' ), $order->get_order_number() );
         $headers = array( 'Content-Type: text/html; charset=UTF-8' );
 
-        $order_url = admin_url( 'post.php?post=' . $order->get_id() . '&action=edit' );
+        $order_url = $order->get_edit_order_url(); // HPOS-safe (falls back to post.php when HPOS is off)
         $ts        = ! empty( $withdrawal->confirmed_at ) ? strtotime( $withdrawal->confirmed_at ) : strtotime( $withdrawal->created_at );
         $date      = date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $ts );
 
@@ -229,7 +229,7 @@ class EUWB_Emails {
         $subject = sprintf( __( '[%s] Nuova richiesta di recesso – Ordine #%s', 'eu-withdrawal-button' ), get_bloginfo( 'name' ), $order->get_order_number() );
         $headers = array( 'Content-Type: text/html; charset=UTF-8' );
 
-        $order_url = admin_url( 'post.php?post=' . $order->get_id() . '&action=edit' );
+        $order_url = $order->get_edit_order_url(); // HPOS-safe (falls back to post.php when HPOS is off)
         $ts        = strtotime( $withdrawal->created_at );
         $date      = date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $ts );
 

@@ -53,7 +53,11 @@ class EUWB_Admin {
     // -----------------------------------------------------------------------
     public function add_order_meta_box() {
         $screens = array( 'shop_order', 'woocommerce_page_wc-orders' );
-        foreach ( $screens as $screen ) {
+        if ( function_exists( 'wc_get_page_screen_id' ) ) {
+            // Screen ID of the active order storage (classic or HPOS), as resolved by WooCommerce.
+            $screens[] = wc_get_page_screen_id( 'shop-order' );
+        }
+        foreach ( array_unique( $screens ) as $screen ) {
             add_meta_box(
                 'euwb-withdrawal-meta-box',
                 __( 'Recesso EU', 'eu-withdrawal-button' ),
