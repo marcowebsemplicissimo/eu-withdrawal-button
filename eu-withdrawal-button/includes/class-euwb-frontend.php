@@ -40,7 +40,7 @@ class EUWB_Frontend {
                 'confirm_prompt' => __( 'Confermare il recesso dal contratto? Questa azione non può essere annullata.', 'eu-withdrawal-button' ),
                 'processing'     => __( 'Elaborazione in corso…', 'eu-withdrawal-button' ),
                 'error_generic'  => __( 'Si è verificato un errore. Riprova o contatta il supporto.', 'eu-withdrawal-button' ),
-                'btn_initiate'   => get_option( 'euwb_btn_label', __( 'Recedi dal contratto qui', 'eu-withdrawal-button' ) ),
+                'btn_initiate'   => euwb_get_text_option( 'euwb_btn_label', __( 'Recedi dal contratto qui', 'eu-withdrawal-button' ) ),
             ),
         ) );
     }
@@ -124,7 +124,7 @@ class EUWB_Frontend {
             $days_left      = ceil( ( $deadline->getTimestamp() - current_time( 'timestamp', true ) ) / DAY_IN_SECONDS );
 
             $intro_default = __( 'Hai il diritto di recedere dal presente contratto entro {withdrawal_window} giorni senza fornire alcuna motivazione. Il periodo di recesso scade tra {days_left} giorni.', 'eu-withdrawal-button' );
-            $intro_text    = get_option( 'euwb_intro_text', $intro_default );
+            $intro_text    = euwb_get_text_option( 'euwb_intro_text', $intro_default );
             $intro_text    = str_replace(
                 array( '{withdrawal_window}', '{days_left}' ),
                 array( (int) get_option( 'euwb_withdrawal_window', 14 ), max( 1, (int) $days_left ) ),
@@ -143,7 +143,7 @@ class EUWB_Frontend {
 
             // Step 1 form
             echo '<div id="euwb-step-1">';
-            echo '<p>' . esc_html( get_option( 'euwb_form_instructions', __( 'Per esercitare il diritto di recesso, compilare il modulo sottostante e fare clic sul pulsante.', 'eu-withdrawal-button' ) ) ) . '</p>';
+            echo '<p>' . esc_html( euwb_get_text_option( 'euwb_form_instructions', __( 'Per esercitare il diritto di recesso, compilare il modulo sottostante e fare clic sul pulsante.', 'eu-withdrawal-button' ) ) ) . '</p>';
             echo '<div class="euwb-form">';
             echo '<div class="euwb-row">';
             echo '<div class="euwb-field"><label for="euwb_first_name">' . esc_html__( 'Nome *', 'eu-withdrawal-button' ) . '</label>';
@@ -158,7 +158,7 @@ class EUWB_Frontend {
             echo '</div>'; // .euwb-form
 
             echo '<button type="button" id="euwb-btn-initiate" class="euwb-btn euwb-btn--primary" data-order-id="' . esc_attr( $order_id ) . '">';
-            echo esc_html( get_option( 'euwb_btn_label', __( 'Recedi dal contratto qui', 'eu-withdrawal-button' ) ) );
+            echo esc_html( euwb_get_text_option( 'euwb_btn_label', __( 'Recedi dal contratto qui', 'eu-withdrawal-button' ) ) );
             echo '</button>';
             echo '<p class="euwb-legal">' . esc_html__( 'Cliccando sopra avvierai la procedura di recesso. Nel passaggio successivo ti verrà chiesta conferma.', 'eu-withdrawal-button' ) . '</p>';
             echo '</div>'; // #euwb-step-1
@@ -263,10 +263,10 @@ class EUWB_Frontend {
 
         if ( $flow_mode === 'direct' ) {
             $withdrawal_id   = EUWB_Withdrawal::create_and_confirm( $order_id, $data );
-            $success_message = get_option( 'euwb_success_message_direct', __( "Recesso confermato con successo. Riceverai un'email di conferma. Il rimborso sarà elaborato nei prossimi giorni lavorativi.", 'eu-withdrawal-button' ) );
+            $success_message = euwb_get_text_option( 'euwb_success_message_direct', __( "Recesso confermato con successo. Riceverai un'email di conferma. Il rimborso sarà elaborato nei prossimi giorni lavorativi.", 'eu-withdrawal-button' ) );
         } else {
             $withdrawal_id   = EUWB_Withdrawal::create( $order_id, $data );
-            $success_message = get_option( 'euwb_success_message_standard', __( "Richiesta di recesso inviata con successo. Riceverai un'email di presa in carico. La tua richiesta sarà valutata dall'amministratore.", 'eu-withdrawal-button' ) );
+            $success_message = euwb_get_text_option( 'euwb_success_message_standard', __( "Richiesta di recesso inviata con successo. Riceverai un'email di presa in carico. La tua richiesta sarà valutata dall'amministratore.", 'eu-withdrawal-button' ) );
         }
 
         if ( ! $withdrawal_id ) wp_send_json_error( __( 'Impossibile registrare la richiesta di recesso. Riprova o contatta il supporto.', 'eu-withdrawal-button' ) );

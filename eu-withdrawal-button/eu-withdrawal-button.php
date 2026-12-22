@@ -3,7 +3,7 @@
  * Plugin Name: EU Withdrawal Button
  * Plugin URI:  https://example.com/eu-withdrawal-button
  * Description: Implements the EU mandatory withdrawal button as required by Directive (EU) 2023/2673, effective 19 June 2026. Adds a compliant withdrawal function to WooCommerce order pages with email notifications and a full audit log.
- * Version:     1.2.0
+ * Version:     1.2.1
  * Author:      Marco D'Agostino, ContrattiDigitaliOnline
  * License:     GPL-2.0+
  * Tested up to: 7.0.0
@@ -20,11 +20,20 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'EUWB_VERSION',     '1.2.0' );
+define( 'EUWB_VERSION',     '1.2.1' );
 define( 'EUWB_PLUGIN_DIR',  plugin_dir_path( __FILE__ ) );
 define( 'EUWB_PLUGIN_URL',  plugin_dir_url( __FILE__ ) );
 define( 'EUWB_BASENAME',    plugin_basename( __FILE__ ) );
 define( 'EUWB_WITHDRAWAL_WINDOW_DAYS', 14 );
+
+/**
+ * Returns a customizable text option, falling back to the default when it is
+ * missing or saved empty (get_option() alone only covers the missing case).
+ */
+function euwb_get_text_option( $option, $default ) {
+    $value = (string) get_option( $option, '' );
+    return trim( $value ) === '' ? $default : $value;
+}
 
 // Autoload includes
 require_once EUWB_PLUGIN_DIR . 'includes/class-euwb-install.php';

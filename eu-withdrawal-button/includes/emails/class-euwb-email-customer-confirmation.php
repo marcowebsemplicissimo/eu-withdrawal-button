@@ -9,7 +9,7 @@ class EUWB_Email_Customer_Confirmation extends WC_Email {
         $this->title          = __( 'Recesso EU – Conferma', 'eu-withdrawal-button' );
         $this->description    = __( 'Inviata al cliente quando il recesso è confermato definitivamente (flusso standard e diretto).', 'eu-withdrawal-button' );
         $this->heading        = __( 'Il tuo recesso è stato confermato', 'eu-withdrawal-button' );
-        $this->subject        = get_option( 'euwb_confirmation_email_subject', __( 'Conferma di recesso – Ordine #{order_number}', 'eu-withdrawal-button' ) );
+        $this->subject        = euwb_get_text_option( 'euwb_confirmation_email_subject', __( 'Conferma di recesso – Ordine #{order_number}', 'eu-withdrawal-button' ) );
 
         parent::__construct();
     }
@@ -31,7 +31,7 @@ class EUWB_Email_Customer_Confirmation extends WC_Email {
         if ( ! $order ) return parent::get_subject();
 
         $withdrawal = EUWB_Withdrawal::get_withdrawal( $order->get_id() );
-        $raw        = get_option( 'euwb_confirmation_email_subject', parent::get_subject() );
+        $raw        = euwb_get_text_option( 'euwb_confirmation_email_subject', parent::get_subject() );
         return EUWB_Emails::replace_placeholders( $raw, $order, $withdrawal );
     }
 

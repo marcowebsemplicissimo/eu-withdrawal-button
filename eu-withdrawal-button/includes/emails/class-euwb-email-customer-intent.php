@@ -9,7 +9,7 @@ class EUWB_Email_Customer_Intent extends WC_Email {
         $this->title          = __( 'Recesso EU – Richiesta ricevuta', 'eu-withdrawal-button' );
         $this->description    = __( 'Inviata al cliente quando la richiesta di recesso è registrata e in attesa di conferma admin.', 'eu-withdrawal-button' );
         $this->heading        = __( 'Abbiamo ricevuto la tua richiesta di recesso', 'eu-withdrawal-button' );
-        $this->subject        = get_option( 'euwb_intent_email_subject', __( 'Richiesta di recesso ricevuta – Ordine #{order_number}', 'eu-withdrawal-button' ) );
+        $this->subject        = euwb_get_text_option( 'euwb_intent_email_subject', __( 'Richiesta di recesso ricevuta – Ordine #{order_number}', 'eu-withdrawal-button' ) );
 
         parent::__construct();
     }
@@ -31,7 +31,7 @@ class EUWB_Email_Customer_Intent extends WC_Email {
         if ( ! $order ) return parent::get_subject();
 
         $withdrawal = EUWB_Withdrawal::get_withdrawal( $order->get_id() );
-        $raw        = get_option( 'euwb_intent_email_subject', parent::get_subject() );
+        $raw        = euwb_get_text_option( 'euwb_intent_email_subject', parent::get_subject() );
         return EUWB_Emails::replace_placeholders( $raw, $order, $withdrawal );
     }
 

@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 $withdrawal   = EUWB_Withdrawal::get_withdrawal( $order->get_id() );
 $default_body = __( "Gentile {customer_name},\n\nabbiamo ricevuto la tua richiesta di recesso per l'ordine #{order_number} del {order_date}.\n\nLa richiesta è attualmente in fase di elaborazione. Riceverai un'email di conferma non appena sarà processata.\n\nAi sensi dell'Art. 11a della Direttiva UE 2023/2673.", 'eu-withdrawal-button' );
 $body         = EUWB_Emails::replace_placeholders(
-    get_option( 'euwb_intent_email_body', $default_body ),
+    euwb_get_text_option( 'euwb_intent_email_body', $default_body ),
     $order,
     $withdrawal
 );

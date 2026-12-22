@@ -7,7 +7,7 @@ Requires PHP: 7.4
 Requires Plugins: woocommerce
 WC requires at least: 7.0
 WC tested up to: 11.4.1
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPL-2.0+
 
 Implements the mandatory EU withdrawal button as required by Directive (EU) 2023/2673, effective 19 June 2026.
@@ -98,6 +98,10 @@ The two-step flow (intent + confirmation) mirrors the German "2-click Widerrufsb
 **This plugin does not constitute legal advice.** You should verify compliance requirements with a qualified lawyer in each EU member state where you operate.
 
 == Changelog ==
+
+= 1.2.1 =
+* Fix: withdrawal button label, intro text, form instructions and success messages fall back to the default text when the setting is saved empty (the button was rendered without a label)
+* Fix: same fallback applied to the subject and body of customer emails
 
 = 1.2.0 =
 * Add return instructions for physical products: configurable textarea in Settings > Email tab
